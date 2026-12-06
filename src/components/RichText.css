@@ -70,24 +70,123 @@
     }
 }
 
-.rich-photo-dialog {
-    max-width: 100vw;
-    max-height: 100vh;
-    padding: 0;
+/* Photo opened over the page (PhotoViewer.jsx). The site's reset (* { margin: 0 }) removes the
+   dialog's automatic centering, so it fills the screen and centers its content itself. */
+.photo-viewer[open] {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 1rem;
     border: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
     background: transparent;
     cursor: zoom-out;
 }
 
-.rich-photo-dialog::backdrop {
-    background: rgb(0 0 0 / 85%);
+.photo-viewer::backdrop {
+    background: rgb(0 0 0 / 88%);
 }
 
-.rich-photo-dialog img {
+/* The photo's own box: the X sits on its top-right corner and the zoom stays inside it. */
+.photo-viewer-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    cursor: default;
+    touch-action: none;
+    user-select: none;
+}
+
+.photo-viewer-frame.zoomed {
+    cursor: grab;
+}
+
+.photo-viewer-frame img {
     display: block;
-    max-width: 96vw;
-    max-height: 92vh;
     width: auto;
     height: auto;
-    border-radius: 8px;
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100dvh - 6rem);
+    transform-origin: center;
+}
+
+.photo-viewer-close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    color: #fff;
+    background: rgb(0 0 0 / 60%);
+    cursor: pointer;
+}
+
+.photo-viewer-close:hover,
+.photo-viewer-close:focus-visible {
+    background: rgb(0 0 0 / 80%);
+    outline: 2px solid #fff;
+}
+
+.photo-viewer-close svg {
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+.photo-viewer-zoom {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 12%);
+    cursor: default;
+}
+
+.photo-viewer-zoom button {
+    display: grid;
+    place-items: center;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 0.5rem;
+    border-radius: 9999px;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.photo-viewer-zoom button:hover:not(:disabled) {
+    background: rgb(255 255 255 / 18%);
+}
+
+.photo-viewer-zoom button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.photo-viewer-zoom svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* Touch screens zoom with two fingers, so the photo gets the room the buttons would take. */
+@media (hover: none) and (pointer: coarse) {
+    .photo-viewer-zoom {
+        display: none;
+    }
+
+    .photo-viewer-frame img {
+        max-height: calc(100dvh - 2rem);
+    }
 }

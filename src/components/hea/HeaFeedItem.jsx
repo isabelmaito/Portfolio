@@ -1,5 +1,4 @@
 import { MessageCircle, Share2 } from 'lucide-react';
-import { useLayoutEffect, useRef, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import avatarSrc from '../../assets/Foto_profile2.jpeg';
 import { contentLang, formatFullDate, textIn } from '../../utils/heaDates.js';
@@ -11,22 +10,6 @@ export function postElementId(postId) {
 
 function Avatar({ className }) {
   return <img src={avatarSrc} alt="Isabel Maito" className={`hea-avatar ${className}`} loading="lazy" decoding="async" />;
-}
-
-// CSS can't size a square from a stretched height (aspect-ratio gives it zero width), so measure it.
-function useHeight() {
-  const ref = useRef(null);
-  const [height, setHeight] = useState(0);
-
-  useLayoutEffect(() => {
-    const element = ref.current;
-    if (!element) return undefined;
-    const observer = new ResizeObserver(([entry]) => setHeight(Math.round(entry.borderBoxSize[0].blockSize)));
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  return [ref, height];
 }
 
 function HeaTopics({ className, topics, lang, selectedTopics, onToggleTopic }) {
@@ -60,7 +43,6 @@ function HeaPostCard({ item, darkMode, highlighted, onShare, selectedTopics = []
   const { t, i18n } = useTranslation();
   const lang = contentLang(i18n.language);
   const { post } = item;
-  const [headingRef, headingHeight] = useHeight();
   const topicProps = { topics: post.topics, lang, selectedTopics, onToggleTopic };
 
   return (
@@ -71,10 +53,10 @@ function HeaPostCard({ item, darkMode, highlighted, onShare, selectedTopics = []
         className={`hea-card hea-bubble ${darkMode ? 'dark' : 'light'} ${highlighted ? 'hea-highlight' : ''}`}
       >
         <div className="hea-card-head">
-          <span className="hea-avatar-inside" style={{ '--avatar-inside-size': `${headingHeight}px` }}>
+          <span className="hea-avatar-inside">
             <Avatar className="hea-avatar-fill" />
           </span>
-          <div ref={headingRef} className="hea-card-heading">
+          <div className="hea-card-heading">
             <div className="hea-card-meta">
               <time className="hea-date" dateTime={post.learnedOn}>
                 {formatFullDate(post.learnedOn, i18n.language)}

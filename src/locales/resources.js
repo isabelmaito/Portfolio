@@ -158,6 +158,15 @@ export const resources = {
                 subtitle: "Entre em contato através das redes sociais",
                 rights: "Isabel Maito © 2026 - Todos os direitos reservados.",
             },
+            photo: {
+                label: "Foto",
+                open: "{{label}} (ampliar)",
+                close: "Fechar foto",
+                zoom: "Zoom",
+                zoomOut: "Diminuir zoom",
+                zoomIn: "Aumentar zoom",
+                zoomReset: "Voltar ao tamanho normal",
+            },
             hea: {
                 title: "HEA",
                 subtitle: "Hoje Eu Aprendi: anotações curtas sobre o que aprendo a cada dia.",
@@ -348,6 +357,15 @@ export const resources = {
                 heading: "Let's Talk?",
                 subtitle: "Reach out through social media",
                 rights: "Isabel Maito © 2026 - All rights reserved.",
+            },
+            photo: {
+                label: "Photo",
+                open: "{{label}} (enlarge)",
+                close: "Close photo",
+                zoom: "Zoom",
+                zoomOut: "Zoom out",
+                zoomIn: "Zoom in",
+                zoomReset: "Back to normal size",
             },
             hea: {
                 title: "TIL",
@@ -541,6 +559,15 @@ export const resources = {
                 subtitle: "Ponte en contacto a través de las redes sociales",
                 rights: "Isabel Maito © 2026 - Todos los derechos reservados.",
             },
+            photo: {
+                label: "Foto",
+                open: "{{label}} (ampliar)",
+                close: "Cerrar foto",
+                zoom: "Zoom",
+                zoomOut: "Alejar",
+                zoomIn: "Acercar",
+                zoomReset: "Volver al tamaño normal",
+            },
             hea: {
                 title: "HA",
                 subtitle: "Hoy Aprendí: notas cortas sobre lo que aprendo cada día.",
@@ -729,6 +756,15 @@ export const resources = {
                 heading: "一起聊聊？",
                 subtitle: "欢迎通过社交媒体联系我",
                 rights: "Isabel Maito © 2026 - 保留所有权利。",
+            },
+            photo: {
+                label: "照片",
+                open: "{{label}}（点击放大）",
+                close: "关闭照片",
+                zoom: "缩放",
+                zoomOut: "缩小",
+                zoomIn: "放大",
+                zoomReset: "恢复原始大小",
             },
             hea: {
                 title: "今天学到",
