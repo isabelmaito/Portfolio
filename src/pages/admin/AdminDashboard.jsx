@@ -4,6 +4,7 @@ import logoHorizontalBranco from '../../assets/logoHorizontalBranco.png';
 import { heaApi } from '../../services/heaApi.js';
 import { AdminHistoryFilters, describePeriod, periodToQuery } from './AdminHistoryFilters.jsx';
 import { AdminPostCard } from './AdminPostCard.jsx';
+import { InstallAppButton } from './InstallAppButton.jsx';
 import { PostForm } from './PostForm.jsx';
 import { TopicManager } from './TopicManager.jsx';
 import './Admin.css';
@@ -247,6 +248,17 @@ export default function AdminDashboard() {
     await Promise.all([loadTopics(), loadPage(null)]);
   };
 
+  // The app's "Novo post" shortcut opens /admin?novo=1: jump to the form, ready to type.
+  useEffect(() => {
+    if (!authChecked) return;
+    const params = new URLSearchParams(window.location.search);
+    if (!params.has('novo')) return;
+    window.history.replaceState(null, '', '/admin');
+    const title = document.querySelector('.admin-form input[type="text"]');
+    title?.scrollIntoView({ block: 'center' });
+    title?.focus();
+  }, [authChecked]);
+
   const filtering = Boolean(filters.period) || filters.topicIds.length > 0;
   const filterTopicNames = topics
     .filter((topic) => filters.topicIds.includes(topic.id))
@@ -274,6 +286,7 @@ export default function AdminDashboard() {
           <h1 className="admin-topbar-title">HEA · Hoje Eu Aprendi</h1>
         </div>
         <nav className="admin-topbar-actions">
+          <InstallAppButton />
           <a href="/#hea" className="admin-link-button" target="_blank" rel="noopener noreferrer">
             Ver no site
           </a>

@@ -275,8 +275,15 @@
 
 .admin-topbar-actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 1rem;
+}
+
+.admin-install-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
 }
 
 .admin-content {
