@@ -1,12 +1,15 @@
 import { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { customEmojis } from '../utils/customEmojis.js';
 import { parseRich, photoSize } from '../utils/richText.js';
+import { PhotoViewer } from './PhotoViewer.jsx';
 import './RichText.css';
 
 function Photo({ alt, src }) {
-  const dialogRef = useRef(null);
+  const { t } = useTranslation();
+  const viewerRef = useRef(null);
   const size = photoSize(src);
-  const label = alt || 'Foto';
+  const label = alt || t('photo.label');
 
   return (
     <>
@@ -14,15 +17,12 @@ function Photo({ alt, src }) {
         type="button"
         className="rich-photo"
         style={{ '--photo': `url("${src}")` }}
-        onClick={() => dialogRef.current?.showModal()}
-        aria-label={`${label} (ampliar)`}
+        onClick={() => viewerRef.current?.open()}
+        aria-label={t('photo.open', { label })}
       >
         <img src={src} alt={alt} width={size?.width} height={size?.height} loading="lazy" decoding="async" />
       </button>
-      {/* Tapping anywhere or pressing Esc closes it. */}
-      <dialog ref={dialogRef} className="rich-photo-dialog" onClick={() => dialogRef.current?.close()}>
-        <img src={src} alt={alt} width={size?.width} height={size?.height} />
-      </dialog>
+      <PhotoViewer ref={viewerRef} src={src} alt={alt} size={size} />
     </>
   );
 }

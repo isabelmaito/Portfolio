@@ -164,6 +164,15 @@
     "subtitle": "Huānyíng tōngguò shèjiāo méitǐ liánxì wǒ",
     "rights": "Isabel Maito © 2026 - bǎoliú suǒyǒu quánlì."
   },
+  "photo": {
+    "label": "Zhàopiān",
+    "open": "{{label}} (diǎn jī fàngdà)",
+    "close": "Guānbì zhàopiān",
+    "zoom": "Suō fàng",
+    "zoomOut": "Suōxiǎo",
+    "zoomIn": "Fàngdà",
+    "zoomReset": "Huīfù yuánshǐ dàxiǎo"
+  },
   "hea": {
     "title": "Jīntiān xué dào",
     "subtitle": "Jìlù wǒ měitiān xué dào de xiǎo zhīshí.",
